@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {TP,packet,matches,u32,Counter}=require('../tools/throughput_peer.js');
+assert.deepEqual([...packet(20,TP.DATA,0x12345678,0)],[80,84,1,4,120,86,52,18,0,0,0,0,12,13,14,15,16,17,18,19]);
+const c=new Counter(8,20);
+c.receive(packet(20,TP.DATA,8,0)); c.receive(packet(20,TP.DATA,8,0));
+c.receive(packet(20,TP.DATA,8,2)); c.receive(packet(20,TP.DATA,8,1));
+assert.equal(c.unique,3); assert.equal(c.duplicates,1); assert.equal(c.reordered,1); assert.equal(c.missing(4),1);
+const p=packet(20,TP.DATA,8,3); p[19]^=1; c.receive(p);
+c.receive(packet(20,TP.DATA,9,3)); c.receive(packet(20,TP.DATA,8,65535));
+assert.equal(c.invalid,3);
+const report=packet(20,TP.REPORT,8,3,30000,4);
+assert(matches(report,8)); assert.equal(u32(report,8),3); assert.equal(u32(report,12),30000); assert.equal(u32(report,16),4);
+console.log('PASS: JavaScript peer codec/counters and shared C test vector');

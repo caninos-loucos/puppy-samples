@@ -1,0 +1,6 @@
+config ZEPHYR_MCUBOOT_MODULE
+   bool
+   default y
+config ZEPHYR_ZCBOR_MODULE
+   bool
+   default y

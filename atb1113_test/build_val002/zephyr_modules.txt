@@ -1,0 +1,2 @@
+"mcuboot":"/home/ggouveia/ble/riscv-summit/bootloader/mcuboot":"/home/ggouveia/ble/riscv-summit/bootloader/mcuboot/boot/bootutil/zephyr"
+"zcbor":"/home/ggouveia/ble/riscv-summit/modules/lib/zcbor":"${ZEPHYR_ZCBOR_CMAKE_DIR}"

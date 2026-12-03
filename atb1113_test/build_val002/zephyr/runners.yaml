@@ -1,0 +1,24 @@
+# Available runners configured by board.cmake.
+runners:
+- puppyprog
+
+# Default flash runner if --runner is not given.
+flash-runner: puppyprog
+
+# Common runner configuration values.
+config:
+  board_dir: /home/ggouveia/ble/riscv-summit/zephyr/boards/caninos/poodle-toy-v1
+  # Build outputs:
+  elf_file: zephyr.elf
+  bin_file: /home/ggouveia/ble/riscv-summit/puppy-samples/atb1113_test/build_val002/zephyr/zephyr.signed.bin
+  # Host tools:
+  gdb: /home/ggouveia/zephyr-sdk-0.17.4/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-gdb
+  openocd: /home/ggouveia/zephyr-sdk-0.17.4/sysroots/x86_64-pokysdk-linux/usr/bin/openocd
+  openocd_search:
+    - /home/ggouveia/zephyr-sdk-0.17.4/sysroots/x86_64-pokysdk-linux/usr/share/openocd/scripts
+
+# Runner specific arguments
+args:
+  puppyprog:
+    []
+

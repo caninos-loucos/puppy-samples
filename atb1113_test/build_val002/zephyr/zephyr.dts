@@ -1,0 +1,350 @@
+/dts-v1/;
+
+/* node '/' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:10 */
+/ {
+	#address-cells = < 0x1 >;             /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:11 */
+	#size-cells = < 0x1 >;                /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:12 */
+	model = "poodle-toy-v1";              /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:5 */
+	compatible = "caninos,poodle-toy-v1"; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:6 */
+
+	/* node '/cpus' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:15 */
+	cpus {
+		#address-cells = < 0x1 >; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:16 */
+		#size-cells = < 0x0 >;    /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:17 */
+
+		/* node '/cpus/cpu@0' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:19 */
+		cpu0: cpu@0 {
+			device_type = "cpu";          /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:20 */
+			compatible = "riscv";         /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:21 */
+			riscv,isa = "rv32imfc_zicsr"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:22 */
+			reg = < 0x0 >;                /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:23 */
+		};
+	};
+
+	/* node '/bootram@1c000000' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:27 */
+	bootram: bootram@1c000000 {
+		device_type = "memory";       /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:28 */
+		reg = < 0x1c000000 0x10000 >; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:29 */
+	};
+
+	/* node '/sram@1c010000' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:32 */
+	sram: sram@1c010000 {
+		device_type = "memory";       /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:33 */
+		reg = < 0x1c010000 0x40000 >; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:34 */
+	};
+
+	/* node '/interrupt-controller@1a109000' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:37 */
+	intc: interrupt-controller@1a109000 {
+		compatible = "caninos,puppy-intc"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:38 */
+		reg = < 0x1a109000 0x24 >;         /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:39 */
+		interrupt-controller;              /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:40 */
+		#interrupt-cells = < 0x1 >;        /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:41 */
+		phandle = < 0x1 >;                 /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:50 */
+	};
+
+	/* node '/interrupt-controller@1a106000' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:44 */
+	evtc: interrupt-controller@1a106000 {
+		compatible = "caninos,puppy-evtc"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:45 */
+		reg = < 0x1a106000 0x24 >,
+		      < 0x1a109024 0x4 >;          /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:46 */
+		reg-names = "base",
+		            "fifo";                /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:47 */
+		interrupt-controller;              /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:48 */
+		#interrupt-cells = < 0x1 >;        /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:49 */
+		interrupt-parent = < &intc >;      /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:50 */
+		interrupts = < 0x1a >;             /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:51 */
+		phandle = < 0x2 >;                 /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:14 */
+	};
+
+	/* node '/clock-controller@1a102000' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:54 */
+	udma_clk: clock-controller@1a102000 {
+		compatible = "caninos,puppy-udma-clock"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:55 */
+		reg = < 0x1a102000 0x4 >;                /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:56 */
+		#clock-cells = < 0x1 >;                  /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:57 */
+		phandle = < 0x3 >;                       /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:18 */
+	};
+
+	/* node '/soc' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:60 */
+	soc: soc {
+		#address-cells = < 0x1 >;  /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:61 */
+		#size-cells = < 0x1 >;     /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:62 */
+		compatible = "simple-bus"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:63 */
+		ranges;                    /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:64 */
+
+		/* node '/soc/timer@1a10b000' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:66 */
+		timer: timer@1a10b000 {
+			compatible = "caninos,puppy-timer"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:67 */
+			reg = < 0x1a10b000 0x28 >;          /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:68 */
+			interrupt-parent = < &intc >;       /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:69 */
+			interrupts = < 0xa >;               /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:70 */
+			status = "okay";                    /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:71 */
+
+			/* node '/soc/timer@1a10b000/counter' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:73 */
+			counter0: counter {
+				compatible = "caninos,puppy-counter"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:74 */
+				interrupts = < 0xb >;                 /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:75 */
+				status = "okay";                      /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:76 */
+			};
+		};
+
+		/* node '/soc/gpio@1a101000' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:80 */
+		gpio0: gpio@1a101000 {
+			compatible = "caninos,puppy-gpio"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:81 */
+			gpio-controller;                   /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:82 */
+			#gpio-cells = < 0x2 >;             /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:83 */
+			reg = < 0x1a101000 0x38 >;         /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:84 */
+			ngpios = < 0x20 >;                 /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:85 */
+			interrupt-parent = < &intc >;      /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:87 */
+			interrupts = < 0xf >;              /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:88 */
+			status = "okay";                   /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:59 */
+			phandle = < 0x4 >;                 /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:92 */
+		};
+
+		/* node '/soc/gpio@1a101038' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:92 */
+		gpio1: gpio@1a101038 {
+			compatible = "caninos,puppy-gpio"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:93 */
+			gpio-controller;                   /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:94 */
+			#gpio-cells = < 0x2 >;             /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:95 */
+			reg = < 0x1a101038 0x38 >;         /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:96 */
+			ngpios = < 0x20 >;                 /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:97 */
+			interrupt-parent = < &intc >;      /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:98 */
+			interrupts = < 0xf >;              /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:99 */
+			status = "okay";                   /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:100 */
+		};
+
+		/* node '/soc/pwm1@1a105040' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:105 */
+		pwm1: pwm1@1a105040 {
+			compatible = "caninos,puppy-pwm"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:106 */
+			reg = < 0x1a105040 0x40 >;        /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:107 */
+			pwm-id = < 0x1 >;                 /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:108 */
+			#pwm-cells = < 0x3 >;             /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:109 */
+			status = "okay";                  /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:63 */
+		};
+
+		/* node '/soc/pwm2@1a105080' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:112 */
+		pwm2: pwm2@1a105080 {
+			compatible = "caninos,puppy-pwm"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:113 */
+			reg = < 0x1a105080 0x40 >;        /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:114 */
+			pwm-id = < 0x2 >;                 /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:115 */
+			#pwm-cells = < 0x3 >;             /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:116 */
+			status = "okay";                  /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:67 */
+		};
+
+		/* node '/soc/pwm3@1a1050c0' defined in zephyr/dts/riscv/caninos/puppy_common.dtsi:119 */
+		pwm3: pwm3@1a1050c0 {
+			compatible = "caninos,puppy-pwm"; /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:120 */
+			reg = < 0x1a1050c0 0x40 >;        /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:121 */
+			pwm-id = < 0x3 >;                 /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:122 */
+			#pwm-cells = < 0x3 >;             /* in zephyr/dts/riscv/caninos/puppy_common.dtsi:123 */
+			status = "okay";                  /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:71 */
+		};
+
+		/* node '/soc/uart@1a102080' defined in zephyr/dts/riscv/caninos/puppy_v2.dtsi:9 */
+		uart0: uart@1a102080 {
+			compatible = "caninos,puppy-uart"; /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:10 */
+			uart-controller;                   /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:11 */
+			reg = < 0x1a102080 0x54 >;         /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:12 */
+			uart-id = < 0x0 >;                 /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:13 */
+			interrupt-parent = < &evtc >;      /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:14 */
+			interrupts = < 0x1 >,
+			             < 0x0 >;              /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:15 */
+			interrupt-names = "tx",
+			                  "rx";            /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:17 */
+			clocks = < &udma_clk 0x0 >;        /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:18 */
+			parity = "none";                   /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:78 */
+			status = "okay";                   /* in puppy-samples/atb1113_test/app.overlay:12 */
+			current-speed = < 0x1c200 >;       /* in puppy-samples/atb1113_test/app.overlay:13 */
+		};
+
+		/* node '/soc/uart@1a102480' defined in zephyr/dts/riscv/caninos/puppy_v2.dtsi:21 */
+		uart1: uart@1a102480 {
+			compatible = "caninos,puppy-uart"; /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:22 */
+			uart-controller;                   /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:23 */
+			reg = < 0x1a102480 0x54 >;         /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:24 */
+			uart-id = < 0x1 >;                 /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:25 */
+			interrupt-parent = < &evtc >;      /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:26 */
+			interrupts = < 0x21 >,
+			             < 0x20 >;             /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:27 */
+			interrupt-names = "tx",
+			                  "rx";            /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:29 */
+			clocks = < &udma_clk 0x8 >;        /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:30 */
+			status = "okay";                   /* in puppy-samples/atb1113_test/app.overlay:17 */
+			current-speed = < 0x1c200 >;       /* in puppy-samples/atb1113_test/app.overlay:18 */
+			parity = "none";                   /* in puppy-samples/atb1113_test/app.overlay:19 */
+			data-bits = < 0x8 >;               /* in puppy-samples/atb1113_test/app.overlay:20 */
+			stop-bits = "1";                   /* in puppy-samples/atb1113_test/app.overlay:21 */
+		};
+
+		/* node '/soc/spi@1a102100' defined in zephyr/dts/riscv/caninos/puppy_v2.dtsi:33 */
+		spi0: spi@1a102100 {
+			compatible = "caninos,puppy-spi"; /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:34 */
+			#address-cells = < 0x1 >;         /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:35 */
+			#size-cells = < 0x0 >;            /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:36 */
+			reg = < 0x1a102100 0x28 >;        /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:37 */
+			spi-id = < 0x0 >;                 /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:38 */
+			interrupt-parent = < &evtc >;     /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:39 */
+			interrupts = < 0x5 >,
+			             < 0x4 >;             /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:40 */
+			interrupt-names = "tx",
+			                  "rx";           /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:42 */
+			clocks = < &udma_clk 0x1 >;       /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:43 */
+			status = "okay";                  /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:88 */
+
+			/* node '/soc/spi@1a102100/flash@0' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:90 */
+			flash0: flash@0 {
+				compatible = "jedec,spi-nor";      /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:91 */
+				status = "okay";                   /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:92 */
+				size = < 0x800000 >;               /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:93 */
+				reg = < 0x0 >;                     /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:94 */
+				spi-max-frequency = < 0x1312d00 >; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:95 */
+				erase-block-size = < 0x1000 >;     /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:96 */
+				write-block-size = < 0x100 >;      /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:97 */
+
+				/* node '/soc/spi@1a102100/flash@0/partitions' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:99 */
+				partitions {
+					compatible = "fixed-partitions"; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:100 */
+					#size-cells = < 0x1 >;           /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:101 */
+					#address-cells = < 0x1 >;        /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:102 */
+
+					/* node '/soc/spi@1a102100/flash@0/partitions/partition@0' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:104 */
+					boot_partition: partition@0 {
+						reg = < 0x0 0x20000 >;    /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:105 */
+						label = "boot_partition"; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:106 */
+						read-only;                /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:107 */
+					};
+
+					/* node '/soc/spi@1a102100/flash@0/partitions/partition@20000' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:110 */
+					slot0_partition: partition@20000 {
+						reg = < 0x20000 0x40000 >; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:111 */
+						label = "slot0";           /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:112 */
+					};
+
+					/* node '/soc/spi@1a102100/flash@0/partitions/partition@60000' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:115 */
+					slot1_partition: partition@60000 {
+						reg = < 0x60000 0x40000 >; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:116 */
+						label = "slot1";           /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:117 */
+					};
+
+					/* node '/soc/spi@1a102100/flash@0/partitions/partition@A0000' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:120 */
+					storage_partition: partition@A0000 {
+						reg = < 0xa0000 0x20000 >; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:121 */
+						label = "storage";         /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:122 */
+					};
+				};
+			};
+		};
+
+		/* node '/soc/spi@1a102180' defined in zephyr/dts/riscv/caninos/puppy_v2.dtsi:46 */
+		spi1: spi@1a102180 {
+			compatible = "caninos,puppy-spi"; /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:47 */
+			#address-cells = < 0x1 >;         /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:48 */
+			#size-cells = < 0x0 >;            /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:49 */
+			reg = < 0x1a102180 0x28 >;        /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:50 */
+			spi-id = < 0x1 >;                 /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:51 */
+			interrupt-parent = < &evtc >;     /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:52 */
+			interrupts = < 0x9 >,
+			             < 0x8 >;             /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:53 */
+			interrupt-names = "tx",
+			                  "rx";           /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:55 */
+			clocks = < &udma_clk 0x2 >;       /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:56 */
+		};
+
+		/* node '/soc/i2c@1a102200' defined in zephyr/dts/riscv/caninos/puppy_v2.dtsi:59 */
+		i2c0: i2c@1a102200 {
+			compatible = "caninos,puppy-i2c"; /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:60 */
+			#address-cells = < 0x1 >;         /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:61 */
+			#size-cells = < 0x0 >;            /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:62 */
+			reg = < 0x1a102200 0x34 >;        /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:63 */
+			i2c-id = < 0x0 >;                 /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:64 */
+			sda-pin = < 0x1a >;               /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:65 */
+			scl-pin = < 0x1b >;               /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:66 */
+			interrupt-parent = < &evtc >;     /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:67 */
+			interrupts = < 0xc >,
+			             < 0xf >;             /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:68 */
+			interrupt-names = "rx",
+			                  "eot";          /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:70 */
+			clocks = < &udma_clk 0x3 >;       /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:71 */
+			status = "okay";                  /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:129 */
+			clock-frequency = < 0x186a0 >;    /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:130 */
+		};
+
+		/* node '/soc/i2c@1a102280' defined in zephyr/dts/riscv/caninos/puppy_v2.dtsi:74 */
+		i2c1: i2c@1a102280 {
+			compatible = "caninos,puppy-i2c"; /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:75 */
+			#address-cells = < 0x1 >;         /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:76 */
+			#size-cells = < 0x0 >;            /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:77 */
+			reg = < 0x1a102280 0x34 >;        /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:78 */
+			i2c-id = < 0x1 >;                 /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:79 */
+			sda-pin = < 0x9 >;                /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:80 */
+			scl-pin = < 0xa >;                /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:81 */
+			interrupt-parent = < &evtc >;     /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:82 */
+			interrupts = < 0x10 >,
+			             < 0x13 >;            /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:83 */
+			interrupt-names = "rx",
+			                  "eot";          /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:85 */
+			clocks = < &udma_clk 0x4 >;       /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:86 */
+		};
+
+		/* node '/soc/sdhc@1a102300' defined in zephyr/dts/riscv/caninos/puppy_v2.dtsi:89 */
+		sdhc: sdhc@1a102300 {
+			compatible = "caninos,puppy-sdhc"; /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:90 */
+			reg = < 0x1a102300 0x80 >;         /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:91 */
+			dat0-gpios = < &gpio0 0x16 0x1 >;  /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:92 */
+			clocks = < &udma_clk 0x5 >;        /* in zephyr/dts/riscv/caninos/puppy_v2.dtsi:93 */
+		};
+	};
+
+	/* node '/chosen' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:8 */
+	chosen {
+		mcuboot,ram-load-dev = &sram;             /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:9 */
+		zephyr,code-partition = &slot0_partition; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:10 */
+		zephyr,flash-controller = &spi0;          /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:11 */
+		zephyr,sram = &sram;                      /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:12 */
+		zephyr,flash = &flash0;                   /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:13 */
+		zephyr,console = &uart0;                  /* in puppy-samples/atb1113_test/app.overlay:3 */
+		zephyr,shell-uart = &uart0;               /* in puppy-samples/atb1113_test/app.overlay:4 */
+	};
+
+	/* node '/aliases' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:18 */
+	aliases {
+		led0 = &led0;         /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:19 */
+		mcuboot-led0 = &led0; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:20 */
+		eeprom-0 = &flash0;   /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:21 */
+		atb-uart = &uart1;    /* in puppy-samples/atb1113_test/app.overlay:7 */
+	};
+
+	/* node '/leds' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:24 */
+	leds {
+		compatible = "gpio-leds"; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:25 */
+
+		/* node '/leds/led_0' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:27 */
+		led0: led_0 {
+			gpios = < &gpio0 0x17 0x0 >; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:28 */
+			label = "led0";              /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:29 */
+		};
+	};
+
+	/* node '/connector' defined in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:33 */
+	arduino_header: connector {
+		compatible = "arduino-header-r3";          /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:34 */
+		#gpio-cells = < 0x2 >;                     /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:35 */
+		gpio-map-mask = < 0xffffffff 0xffffffc0 >; /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:36 */
+		gpio-map-pass-thru = < 0x0 0x3f >;         /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:37 */
+		gpio-map = < 0x6 0x0 &gpio0 0x8 0x0 >,
+		           < 0x7 0x0 &gpio0 0x7 0x0 >,
+		           < 0x8 0x0 &gpio0 0x4 0x0 >,
+		           < 0x9 0x0 &gpio0 0x9 0x0 >,
+		           < 0xa 0x0 &gpio0 0x18 0x0 >,
+		           < 0xb 0x0 &gpio0 0xa 0x0 >,
+		           < 0xc 0x0 &gpio0 0xb 0x0 >,
+		           < 0xd 0x0 &gpio0 0xc 0x0 >,
+		           < 0xe 0x0 &gpio0 0xd 0x0 >,
+		           < 0xf 0x0 &gpio0 0xe 0x0 >,
+		           < 0x10 0x0 &gpio0 0x5 0x0 >,
+		           < 0x11 0x0 &gpio0 0x0 0x0 >,
+		           < 0x12 0x0 &gpio0 0x1 0x0 >,
+		           < 0x13 0x0 &gpio0 0x6 0x0 >,
+		           < 0x14 0x0 &gpio0 0x1a 0x0 >,
+		           < 0x15 0x0 &gpio0 0x1b 0x0 >;   /* in zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts:38 */
+	};
+};

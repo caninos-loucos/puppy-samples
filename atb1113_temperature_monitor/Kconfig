@@ -1,0 +1,4 @@
+mainmenu "ATB1113 PoodleToy temperature monitor"
+
+source "Kconfig.zephyr"
+rsource "../lib/atb1113/Kconfig"

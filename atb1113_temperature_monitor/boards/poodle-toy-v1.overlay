@@ -1,0 +1,18 @@
+/ {
+	aliases {
+		atb-uart = &uart1;
+	};
+};
+
+&i2c0 {
+	status = "okay";
+	clock-frequency = <100000>;
+};
+
+&uart1 {
+	status = "okay";
+	current-speed = <115200>;
+	parity = "none";
+	data-bits = <8>;
+	stop-bits = "1";
+};

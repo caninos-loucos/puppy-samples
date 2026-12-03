@@ -1,0 +1,3 @@
+mainmenu "ATB1113 UART bridge"
+source "Kconfig.zephyr"
+rsource "../lib/atb1113/Kconfig"

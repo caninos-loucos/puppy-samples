@@ -1,0 +1,21 @@
+menu "ATB1113 coprocessor client"
+config ATB1113_RX_PRIORITY
+    int "RX thread priority"
+    default 4
+    range 0 13
+config ATB1113_CALLBACK_PRIORITY
+    int "Callback dispatch thread priority"
+    default 6
+    range 0 13
+config ATB1113_EVENT_DEPTH
+    int "Event queue depth"
+    default 16
+    range 4 64
+config ATB1113_TRANSACTION_MS
+    int "Transaction timeout (lock wait separately bounded by the same value)"
+    default 2000
+    range 100 10000
+config ATB1113_TEST_HOOKS
+    bool "Enable explicit invalid frame and stale-session probes"
+    default n
+endmenu

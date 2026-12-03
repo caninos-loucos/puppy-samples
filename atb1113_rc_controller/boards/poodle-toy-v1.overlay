@@ -1,0 +1,22 @@
+/ {
+	aliases {
+		atb-uart = &uart1;
+		rc-button = &rc_button;
+	};
+
+	rc_inputs {
+		compatible = "gpio-keys";
+		rc_button: button {
+			gpios = <&gpio0 9 GPIO_ACTIVE_LOW>; /* D3 */
+			label = "RC horn button";
+	};
+};
+};
+
+&uart1 {
+	status = "okay";
+	current-speed = <115200>;
+	parity = "none";
+	data-bits = <8>;
+	stop-bits = "1";
+};

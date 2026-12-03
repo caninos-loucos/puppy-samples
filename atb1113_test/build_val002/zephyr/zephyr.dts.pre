@@ -1,0 +1,419 @@
+# 0 "/home/ggouveia/ble/riscv-summit/zephyr/misc/empty_file.c"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts" 1
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_v2.dtsi" 1 3 4
+
+
+
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/interrupt-controller/puppy-v2-evtc.h" 1 3 4
+# 11 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/interrupt-controller/puppy-v2-evtc.h" 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/dt-util.h" 1 3 4
+# 19 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/dt-util.h" 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_macro.h" 1 3 4
+# 34 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_macro.h" 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 1 3 4
+# 18 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_loops.h" 1 3 4
+# 1083 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_loops.h" 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_listify.h" 1 3 4
+# 1084 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_loops.h" 2 3 4
+# 19 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 162 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal_is_eq.h" 1 3 4
+# 163 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 193 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal_util_inc.h" 1 3 4
+# 194 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+
+
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal_util_dec.h" 1 3 4
+# 197 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+
+
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal_util_x2.h" 1 3 4
+# 200 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 35 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/sys/util_macro.h" 2 3 4
+# 20 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/dt-util.h" 2 3 4
+# 12 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/interrupt-controller/puppy-v2-evtc.h" 2 3 4
+# 5 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_v2.dtsi" 2 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/clock/puppy_v2_clock.h" 1 3 4
+# 6 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_v2.dtsi" 2 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_common.dtsi" 1 3 4
+
+
+
+/dts-v1/;
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/dts/common/mem.h" 1 3 4
+# 6 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_common.dtsi" 2 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/pwm/pwm.h" 1 3 4
+# 7 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_common.dtsi" 2 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/gpio/gpio.h" 1 3 4
+# 8 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_common.dtsi" 2 3 4
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr/dt-bindings/interrupt-controller/puppy-intc.h" 1 3 4
+# 9 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_common.dtsi" 2 3 4
+
+/ {
+ #address-cells = <1>;
+ #size-cells = <1>;
+ compatible = "caninos,puppy";
+
+ cpus {
+  #address-cells = <1>;
+  #size-cells = <0>;
+
+  cpu0: cpu@0 {
+   device_type = "cpu";
+   compatible = "riscv";
+   riscv,isa = "rv32imfc_zicsr";
+   reg = <0>;
+  };
+ };
+
+ bootram: bootram@1c000000 {
+  device_type = "memory";
+  reg = <0x1c000000 ((64) * 1024)>;
+ };
+
+ sram: sram@1c010000 {
+  device_type = "memory";
+  reg = <0x1c010000 ((256) * 1024)>;
+ };
+
+ intc: interrupt-controller@1a109000 {
+  compatible = "caninos,puppy-intc";
+  reg = <0x1a109000 0x24>;
+  interrupt-controller;
+  #interrupt-cells = <1>;
+ };
+
+ evtc: interrupt-controller@1a106000 {
+  compatible = "caninos,puppy-evtc";
+  reg = <0x1a106000 0x24>, <0x1a109024 0x4>;
+  reg-names = "base", "fifo";
+  interrupt-controller;
+  #interrupt-cells = <1>;
+  interrupt-parent = <&intc>;
+  interrupts = <26>;
+ };
+
+ udma_clk: clock-controller@1a102000 {
+  compatible = "caninos,puppy-udma-clock";
+  reg = <0x1a102000 0x4>;
+  #clock-cells = <1>;
+ };
+
+ soc: soc {
+  #address-cells = <1>;
+  #size-cells = <1>;
+  compatible = "simple-bus";
+  ranges;
+
+  timer: timer@1a10b000 {
+   compatible = "caninos,puppy-timer";
+   reg = <0x1a10b000 0x28>;
+   interrupt-parent = <&intc>;
+   interrupts = <10>;
+   status = "okay";
+
+   counter0: counter {
+    compatible = "caninos,puppy-counter";
+    interrupts = <11>;
+    status = "okay";
+   };
+  };
+
+  gpio0: gpio@1a101000 {
+   compatible = "caninos,puppy-gpio";
+   gpio-controller;
+   #gpio-cells = <2>;
+   reg = <0x1a101000 0x38>;
+   ngpios = <32>;
+
+   interrupt-parent = <&intc>;
+   interrupts = <15>;
+   status = "okay";
+  };
+
+  gpio1: gpio@1a101038 {
+   compatible = "caninos,puppy-gpio";
+   gpio-controller;
+   #gpio-cells = <2>;
+   reg = <0x1a101038 0x38>;
+   ngpios = <32>;
+   interrupt-parent = <&intc>;
+   interrupts = <15>;
+   status = "okay";
+  };
+
+
+
+  pwm1: pwm1@1a105040 {
+   compatible = "caninos,puppy-pwm";
+   reg = <0x1a105040 0x40>;
+   pwm-id = <1>;
+   #pwm-cells = <3>;
+  };
+
+  pwm2: pwm2@1a105080 {
+   compatible = "caninos,puppy-pwm";
+   reg = <0x1a105080 0x40>;
+   pwm-id = <2>;
+   #pwm-cells = <3>;
+  };
+
+  pwm3: pwm3@1a1050c0 {
+   compatible = "caninos,puppy-pwm";
+   reg = <0x1a1050c0 0x40>;
+   pwm-id = <3>;
+   #pwm-cells = <3>;
+  };
+ };
+};
+# 7 "/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv/caninos/puppy_v2.dtsi" 2 3 4
+
+&soc {
+ uart0: uart@1a102080 {
+  compatible = "caninos,puppy-uart";
+  uart-controller;
+  reg = <0x1a102080 0x54>;
+  uart-id = <0>;
+  interrupt-parent = <&evtc>;
+  interrupts = <((0x0) * 0x4 + 0x1)>,
+        <((0x0) * 0x4 + 0x0)>;
+  interrupt-names = "tx", "rx";
+  clocks = <&udma_clk 0x0>;
+ };
+
+ uart1: uart@1a102480 {
+  compatible = "caninos,puppy-uart";
+  uart-controller;
+  reg = <0x1a102480 0x54>;
+  uart-id = <1>;
+  interrupt-parent = <&evtc>;
+  interrupts = <((0x8) * 0x4 + 0x1)>,
+        <((0x8) * 0x4 + 0x0)>;
+  interrupt-names = "tx", "rx";
+  clocks = <&udma_clk 0x8>;
+ };
+
+ spi0: spi@1a102100 {
+  compatible = "caninos,puppy-spi";
+  #address-cells = <1>;
+  #size-cells = <0>;
+  reg = <0x1a102100 0x28>;
+  spi-id = <0>;
+  interrupt-parent = <&evtc>;
+  interrupts = <((0x1) * 0x4 + 0x1)>,
+        <((0x1) * 0x4 + 0x0)>;
+  interrupt-names = "tx", "rx";
+  clocks = <&udma_clk 0x1>;
+ };
+
+ spi1: spi@1a102180 {
+  compatible = "caninos,puppy-spi";
+  #address-cells = <1>;
+  #size-cells = <0>;
+  reg = <0x1a102180 0x28>;
+  spi-id = <1>;
+  interrupt-parent = <&evtc>;
+  interrupts = <((0x2) * 0x4 + 0x1)>,
+        <((0x2) * 0x4 + 0x0)>;
+  interrupt-names = "tx", "rx";
+  clocks = <&udma_clk 0x2>;
+ };
+
+ i2c0: i2c@1a102200 {
+  compatible = "caninos,puppy-i2c";
+  #address-cells = <1>;
+  #size-cells = <0>;
+  reg = <0x1a102200 0x34>;
+  i2c-id = <0>;
+  sda-pin = <26>;
+  scl-pin = <27>;
+  interrupt-parent = <&evtc>;
+  interrupts = <((0x3) * 0x4 + 0x0)>,
+        <((0x3) * 0x4 + 0x3)>;
+  interrupt-names = "rx", "eot";
+  clocks = <&udma_clk 0x3>;
+ };
+
+ i2c1: i2c@1a102280 {
+  compatible = "caninos,puppy-i2c";
+  #address-cells = <1>;
+  #size-cells = <0>;
+  reg = <0x1a102280 0x34>;
+  i2c-id = <1>;
+  sda-pin = <9>;
+  scl-pin = <10>;
+  interrupt-parent = <&evtc>;
+  interrupts = <((0x4) * 0x4 + 0x0)>,
+        <((0x4) * 0x4 + 0x3)>;
+  interrupt-names = "rx", "eot";
+  clocks = <&udma_clk 0x4>;
+ };
+
+ sdhc: sdhc@1a102300 {
+  compatible = "caninos,puppy-sdhc";
+  reg = <0x1a102300 0x80>;
+  dat0-gpios = <&gpio0 22 (1 << 0)>;
+  clocks = <&udma_clk 0x5>;
+ };
+};
+# 2 "/home/ggouveia/ble/riscv-summit/zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts" 2
+
+
+/ {
+    model = "poodle-toy-v1";
+    compatible = "caninos,poodle-toy-v1";
+
+    chosen {
+  mcuboot,ram-load-dev = &sram;
+  zephyr,code-partition = &slot0_partition;
+  zephyr,flash-controller = &spi0;
+  zephyr,sram = &sram;
+  zephyr,flash = &flash0;
+  zephyr,console = &uart0;
+        zephyr,shell-uart = &uart0;
+    };
+
+ aliases {
+  led0 = &led0;
+  mcuboot-led0 = &led0;
+  eeprom-0 = &flash0;
+ };
+
+ leds {
+  compatible = "gpio-leds";
+
+  led0: led_0 {
+   gpios = <&gpio0 23 (0 << 0)>;
+   label = "led0";
+  };
+ };
+
+    arduino_header: connector {
+        compatible = "arduino-header-r3";
+        #gpio-cells = <2>;
+        gpio-map-mask = <0xffffffff 0xffffffc0>;
+        gpio-map-pass-thru = <0 0x3f>;
+        gpio-map =
+            <6 0 &gpio0 8 0>,
+            <7 0 &gpio0 7 0>,
+            <8 0 &gpio0 4 0>,
+            <9 0 &gpio0 9 0>,
+            <10 0 &gpio0 24 0>,
+            <11 0 &gpio0 10 0>,
+            <12 0 &gpio0 11 0>,
+            <13 0 &gpio0 12 0>,
+            <14 0 &gpio0 13 0>,
+            <15 0 &gpio0 14 0>,
+            <16 0 &gpio0 5 0>,
+            <17 0 &gpio0 0 0>,
+            <18 0 &gpio0 1 0>,
+            <19 0 &gpio0 6 0>,
+            <20 0 &gpio0 26 0>,
+            <21 0 &gpio0 27 0>;
+    };
+};
+
+&gpio0 {
+    status = "okay";
+};
+
+&pwm1 {
+    status = "okay";
+};
+
+&pwm2 {
+    status = "okay";
+};
+
+&pwm3 {
+    status = "okay";
+};
+
+
+&uart0 {
+    status = "okay";
+    current-speed = <115200>;
+    parity = "none";
+};
+
+&uart1 {
+    status = "okay";
+    current-speed = <115200>;
+    parity = "none";
+};
+
+&spi0 {
+    status = "okay";
+
+    flash0: flash@0 {
+        compatible = "jedec,spi-nor";
+        status = "okay";
+        size = <(((8) * 1024) * 1024)>;
+        reg = <0>;
+        spi-max-frequency = <20000000>;
+        erase-block-size = <((4) * 1024)>;
+  write-block-size = <256>;
+
+        partitions {
+            compatible = "fixed-partitions";
+            #size-cells = <1>;
+            #address-cells = <1>;
+
+            boot_partition: partition@0 {
+                reg = <0 0x20000>;
+                label = "boot_partition";
+                read-only;
+            };
+
+            slot0_partition: partition@20000 {
+                reg = <0x20000 0x40000>;
+                label = "slot0";
+            };
+
+            slot1_partition: partition@60000 {
+                reg = <0x60000 0x40000>;
+                label = "slot1";
+            };
+
+            storage_partition: partition@A0000 {
+                reg = <0xA0000 0x20000>;
+                label = "storage";
+            };
+        };
+    };
+};
+
+&i2c0 {
+    status = "okay";
+    clock-frequency = <100000>;
+};
+# 0 "<command-line>" 2
+# 1 "/home/ggouveia/ble/riscv-summit/puppy-samples/atb1113_test/app.overlay" 1
+/ {
+    chosen {
+        zephyr,console = &uart0;
+        zephyr,shell-uart = &uart0;
+    };
+    aliases {
+        atb-uart = &uart1;
+    };
+};
+
+&uart0 {
+    status = "okay";
+    current-speed = <115200>;
+};
+
+&uart1 {
+    status = "okay";
+    current-speed = <115200>;
+    parity = "none";
+    data-bits = <8>;
+    stop-bits = "1";
+};
+# 0 "<command-line>" 2
+# 1 "/home/ggouveia/ble/riscv-summit/zephyr/misc/empty_file.c"

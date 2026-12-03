@@ -1,0 +1,50 @@
+cmake:
+  application:
+    configuration-dir: '/home/ggouveia/ble/riscv-summit/puppy-samples/atb1113_test'
+    source-dir: '/home/ggouveia/ble/riscv-summit/puppy-samples/atb1113_test'
+  board:
+    name: 'poodle-toy-v1'
+    path:
+     - '/home/ggouveia/ble/riscv-summit/zephyr/boards/caninos/poodle-toy-v1'
+    qualifiers: 'puppy_v2'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/bindings'
+    files:
+     - '/home/ggouveia/ble/riscv-summit/zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1.dts'
+     - '/home/ggouveia/ble/riscv-summit/puppy-samples/atb1113_test/app.overlay'
+    include-dirs:
+     - '/home/ggouveia/ble/riscv-summit/zephyr/include'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/include/zephyr'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/common'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/vendor'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/rx'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/x86'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/xtensa'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/sparc'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/riscv'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/posix'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/arm64'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/arm'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts/arc'
+     - '/home/ggouveia/ble/riscv-summit/zephyr/dts'
+    user-files:
+     - '/home/ggouveia/ble/riscv-summit/puppy-samples/atb1113_test/app.overlay'
+  kconfig:
+    files:
+     - '/home/ggouveia/ble/riscv-summit/zephyr/boards/caninos/poodle-toy-v1/poodle-toy-v1_defconfig'
+     - '/home/ggouveia/ble/riscv-summit/puppy-samples/atb1113_test/prj.conf'
+    user-files:
+     - '/home/ggouveia/ble/riscv-summit/puppy-samples/atb1113_test/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/home/ggouveia/zephyr-sdk-0.17.4'
+  zephyr:
+    version: '4.2.99'
+    zephyr-base: '/home/ggouveia/ble/riscv-summit/zephyr'
+version: '0.1.0'
+west:
+  command: '/home/ggouveia/ble/riscv-summit/.venv/bin/west build -b poodle-toy-v1 atb1113_test -d atb1113_test/build_val002'
+  topdir: '/home/ggouveia/ble/riscv-summit'
+  version: '1.5.0'

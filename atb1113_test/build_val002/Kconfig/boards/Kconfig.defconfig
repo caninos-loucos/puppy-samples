@@ -1,0 +1,2 @@
+# Load Zephyr board defconfig descriptions.
+osource "/home/ggouveia/ble/riscv-summit/zephyr/boards/caninos/poodle-toy-v1/Kconfig.defconfig"

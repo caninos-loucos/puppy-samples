@@ -1,10 +1,21 @@
 # puppy-samples
 
-This repository contains the following samples for the `poodle-toy-v1` board:
+This repository contains applications and demos for the `poodle-toy-v1` board.
+The ATB1113 applications use the Puppy as a controller or bridge to the ATB1113
+coprocessor; their status and documentation are summarized in
+[`docs/INDEX.md`](docs/INDEX.md).
+
+## Samples
 
 - hello
 - rgb
 - songs
+- `atb1113_test` — interactive ATB1113 test and throughput application.
+- `atb1113_uart_bridge` — transparent byte bridge between PC and ATB1113.
+
+The shared `lib/atb1113` library, its public API, and host test tools are
+documented separately in the [documentation index](docs/INDEX.md). Application
+READMEs describe each app's own setup and validation scope.
 
 ## Build
 

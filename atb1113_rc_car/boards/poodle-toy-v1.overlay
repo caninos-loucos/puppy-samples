@@ -1,0 +1,39 @@
+/ {
+	aliases {
+		atb-uart = &uart1;
+		rc-ain1 = &rc_ain1;
+		rc-ain2 = &rc_ain2;
+		rc-bin1 = &rc_bin1;
+		rc-bin2 = &rc_bin2;
+		rc-standby = &rc_stby;
+		rc-pwma = &rc_pwma;
+		rc-pwmb = &rc_pwmb;
+	};
+
+	rc_outputs {
+		compatible = "gpio-leds";
+		rc_ain1: ain1 { gpios = <&gpio0 9 GPIO_ACTIVE_HIGH>; label = "TB6612 AIN1 D3"; };
+		rc_ain2: ain2 { gpios = <&gpio0 24 GPIO_ACTIVE_HIGH>; label = "TB6612 AIN2 D4"; };
+		rc_bin1: bin1 { gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>; label = "TB6612 BIN1 D7"; };
+		rc_bin2: bin2 { gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>; label = "TB6612 BIN2 D9"; };
+		rc_stby: standby { gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>; label = "TB6612 STBY D10"; };
+	};
+
+	rc_pwm_outputs {
+		compatible = "pwm-leds";
+		rc_pwma: pwma { pwms = <&pwm1 2 50000 0>; label = "TB6612 PWMA D6"; };
+		rc_pwmb: pwmb { pwms = <&pwm2 0 50000 0>; label = "TB6612 PWMB D8"; };
+	};
+};
+
+&gpio0 { status = "okay"; };
+&pwm1 { status = "okay"; };
+&pwm2 { status = "okay"; };
+
+&uart1 {
+	status = "okay";
+	current-speed = <115200>;
+	parity = "none";
+	data-bits = <8>;
+	stop-bits = "1";
+};
